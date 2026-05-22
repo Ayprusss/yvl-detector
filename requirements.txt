@@ -1,0 +1,13 @@
+# Phase 0/1 stack — CPU only.
+# Used by: scripts/landmark_demo.py, scripts/collect.py, scripts/browse.py
+#
+# Install into .venv (NOT .venv-rocm — the two stacks conflict):
+#   py -3.12 -m venv .venv
+#   .venv\Scripts\python.exe -m pip install --upgrade pip
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# Do NOT use Python 3.13 — MediaPipe has not yet shipped wheels for it.
+# Python 3.12 is the tested version.
+
+opencv-python==4.13.0.92
+mediapipe==0.10.35

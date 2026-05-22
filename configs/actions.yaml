@@ -1,0 +1,14 @@
+# actions.yaml — maps each trigger class to an action.
+#
+# Supported action types:
+#   youtube: opens the given URL in the default browser via webbrowser.open()
+#
+# Replace every REPLACE_ME with a real YouTube watch URL, e.g.:
+#   url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+#
+# Until a real URL is set, that class's trigger is logged but does nothing —
+# so the detector keeps running as a pure detection demo out of the box.
+
+hand_yvl:
+  type: youtube
+  url: "REPLACE_ME"

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Virtual environments
+# .venv/      -> Phase 0 stack: opencv + mediapipe (collection/demo scripts)
+# .venv-rocm/ -> Phase 3+ stack: PyTorch-ROCm + ultralytics (training/inference on AMD GPU)
+# See SETUP.md for creation instructions — do NOT commit either venv.
+.venv/
+.venv-rocm/
+venv/
+
+# Secrets
+.env
+
+# Datasets (large, regenerated from annotation exports — do not commit raw images)
+data/raw/
+data/dataset/
+
+# Training artifacts
+runs/
+*.pt
+
+# Downloaded model assets (re-downloadable from vendor CDNs)
+models/
+*.task
+
+# Logs
+logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

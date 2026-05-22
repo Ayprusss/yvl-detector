@@ -1,0 +1,53 @@
+# project.yaml — central config for this CV project.
+# Edit this file to adapt the skeleton to a new project.
+# All scripts read class names and thresholds from here.
+
+# ---------------------------------------------------------------------------
+# Classes
+# ---------------------------------------------------------------------------
+# List your detection classes. The LAST class is treated as the "negative" class
+# (a catch-all for anything that should NOT trigger an action). For example:
+#   - sign_a, sign_b, other_hand  -> other_hand is the negative class
+#
+# Rule of thumb:
+#   - 2-4 action classes + 1 negative class is the typical setup.
+#   - Collect >= 150 images per class; aim for 200+ if classes look similar.
+#   - Class order here must match the order Roboflow assigns (alphabetical by default).
+
+classes:
+  - hand_yvl      # The YVL group hand sign — fires an action when detected
+  - other_hand    # Any other hand pose; negative/catch-all — suppresses false triggers
+
+# Classes that are allowed to fire an action. The negative class should NOT appear here.
+trigger_classes:
+  - hand_yvl
+
+# ---------------------------------------------------------------------------
+# Model
+# ---------------------------------------------------------------------------
+model:
+  weights: runs/detect/train/weights/best.pt   # path to trained checkpoint
+  conf: 0.25      # detector confidence floor (HUD shows everything above this)
+  imgsz: 640      # must match the resolution used during training
+
+# ---------------------------------------------------------------------------
+# State machine (trigger logic)
+# ---------------------------------------------------------------------------
+# The state machine watches the last `window` frames. A class must appear in
+# at least `min_votes` of them (at or above `conf_threshold`) to fire.
+# After firing, a `cooldown_s`-second lockout prevents re-triggering.
+state_machine:
+  window: 15           # rolling frame window (~0.5s at 30 FPS)
+  min_votes: 12        # votes needed to trigger (12/15 = 80% consensus)
+  conf_threshold: 0.7  # minimum per-frame confidence to count as a vote
+  cooldown_s: 5.0      # seconds to ignore detections after firing
+
+# ---------------------------------------------------------------------------
+# Data collection
+# ---------------------------------------------------------------------------
+collect:
+  capture_width: 1280
+  capture_height: 720
+  burst_countdown_seconds: 5    # seconds before burst shots fire
+  burst_photo_count: 10         # number of photos in one burst
+  burst_interval_s: 0.15        # gap between burst shots (~natural drift)
