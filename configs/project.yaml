@@ -15,12 +15,16 @@
 #   - Class order here must match the order Roboflow assigns (alphabetical by default).
 
 classes:
-  - hand_yvl      # The YVL group hand sign — fires an action when detected
+  - yvl-sign      # The YVL group hand sign — fires an action when detected
   - other_hand    # Any other hand pose; negative/catch-all — suppresses false triggers
+# NOTE: these names must match the trained model's classes exactly. The model
+# (runs/detect/train/weights/best.pt) emits 'other_hand' and 'yvl-sign' — taken
+# from data/dataset/data.yaml. The detector reads names from the checkpoint, so
+# the list here only drives HUD colors and the negative-class convention.
 
 # Classes that are allowed to fire an action. The negative class should NOT appear here.
 trigger_classes:
-  - hand_yvl
+  - yvl-sign
 
 # ---------------------------------------------------------------------------
 # Model
