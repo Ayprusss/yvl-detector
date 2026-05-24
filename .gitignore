@@ -18,6 +18,8 @@ venv/
 # Datasets (large, regenerated from annotation exports — do not commit raw images)
 data/raw/
 data/dataset/
+# staging bundle for the other_hand merge (see scripts/build_other_hand_bundle.py)
+data/upload_bundle/
 
 # Training artifacts
 runs/
