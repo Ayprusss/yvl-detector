@@ -37,7 +37,11 @@ recursively and crashes.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from ultralytics import YOLO
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # COCO-pretrained nano checkpoint. Smallest/fastest YOLOv8 (~3M params).
 # Auto-downloads on first run if not cached. Escalate to 'yolov8s.pt' only
@@ -46,8 +50,16 @@ from ultralytics import YOLO
 MODEL = "yolov8n.pt"
 
 # The data contract: tells YOLO where train/val/test live and the class names.
-# Edit this path if your export landed somewhere else.
-DATA = "data/dataset/data.yaml"
+# Absolute so it resolves identically no matter the shell's working directory.
+DATA = str(_REPO_ROOT / "data" / "dataset" / "data.yaml")
+
+# Where run artifacts land. Set EXPLICITLY: Ultralytics stores a machine-wide
+# runs_dir in AppData\Roaming\Ultralytics\settings.json, which can silently
+# redirect outputs into whatever project was trained last. Pinning an absolute
+# project path keeps best.pt in THIS repo at runs/detect/train/weights/best.pt
+# (the path configs/project.yaml expects).
+PROJECT = str(_REPO_ROOT / "runs" / "detect")
+NAME = "train"
 
 # --- Hyperparameters ---
 EPOCHS = 100      # upper bound; early stopping usually ends training sooner
@@ -66,6 +78,8 @@ def main() -> None:
         batch=BATCH,
         device=DEVICE,
         patience=PATIENCE,
+        project=PROJECT,
+        name=NAME,
     )
 
 
