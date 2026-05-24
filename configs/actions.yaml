@@ -9,6 +9,6 @@
 # Until a real URL is set, that class's trigger is logged but does nothing —
 # so the detector keeps running as a pure detection demo out of the box.
 
-hand_yvl:
+yvl_sign:
   type: youtube
-  url: "REPLACE_ME"
+  url: "https://www.youtube.com/watch?v=Ve5jWpIu6Ic"
